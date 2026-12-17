@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#211e35">
+<title>Touge Drift — Irohazaka</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4.5q0-3 2.6-1.5l13.2 7.5q2.5 1.5 0 3L7.6 21Q5 22.5 5 19.5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9.4 9.4 0 0 1 0 13"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="i-how" viewBox="0 0 24 24"><path d="M7.4 8a4.6 4.6 0 0 1 9.2-.6c0 3.7-4.5 3.7-4.5 7.1" stroke-width="2.8"/><circle cx="12" cy="19.1" r="1.6" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+ <symbol id="i-demo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.3 5.9 3.7-5.9 3.7z" stroke-width="1.4" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.3" fill="currentColor" stroke="none"/><rect x="14" y="4" width="5" height="16" rx="1.3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.7 7M4 4v6h6"/></symbol>
+ <symbol id="i-left" viewBox="0 0 48 48"><path d="M21 5 2 24l19 19h12L19 29h27V19H19L33 5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-gas" viewBox="0 0 40 56"><g transform="skewX(-6) translate(3 0)"><rect x="6" y="3" width="28" height="50" rx="6" fill="currentColor" stroke="none"/><path d="M13 11v34m7-34v34m7-34v34" stroke="#ab392c" stroke-width="3.3"/></g></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 36 36"><path d="M8 31V17q0-7 7-7h13m-7-7 7 7-7 7" stroke-width="5"/></symbol>
+ <symbol id="i-hairpin" viewBox="0 0 36 36"><path d="M6 31V15a11 11 0 0 1 22 0v12m-7-6 7 7 6-7" stroke-width="4.5"/></symbol>
+</svg>
+<div id="art" aria-hidden="true"><div id="leaves"></div></div>
+<canvas id="game" role="img" aria-label="Three-dimensional mountain descent"></canvas>
+<main id="menu" class="screen" aria-label="Touge Drift">
+ <div id="tools"><button class="round" id="sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button><button class="round" id="help" aria-label="How to play"><svg><use href="#i-how"/></svg></button></div>
+ <div class="menuBlock">
+ <h1 aria-label="Touge Drift">
+  <svg id="logo" viewBox="0 0 549 289" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <defs>
+    <path id="touge" fill-rule="evenodd" d="M19 0h86v26H79v72H45V26H19ZM124 0h57l14 14v69l-15 15h-57l-14-14V15Zm18 25v48h20V25ZM203 0h33v73h20V0h33v83l-15 15h-57l-14-14ZM311 0h58l14 14v18h-33v-7h-20v48h20V60h-10V40h43v44l-14 14h-58l-14-14V15ZM391 0h76v24h-43v13h36v23h-36v14h43v24h-76Z"/>
+    <path id="drift" fill-rule="evenodd" d="M22 0h77l19 19v77l-19 19H22Zm38 29v57h19V29ZM128 0h79l16 16v43l-15 14 21 42h-42l-17-37h-4v37h-38Zm38 28v24h19V28ZM235 0h39v115h-39ZM285 0h89v28h-50v17h42v28h-42v42h-39ZM381 0h99v29h-30v86h-39V29h-30Z"/>
+   </defs>
+   <g transform="rotate(-5,274,146) translate(54 29) skewX(-12)" stroke-linejoin="round" stroke-linecap="square">
+    <g stroke="#201d32" fill="#201d32" stroke-width="15"><use href="#touge" y="9"/><use href="#touge"/><use href="#drift" x="28" y="117"/><use href="#drift" x="28" y="106"/></g>
+    <path d="M12 0h-63l57 10H12ZM12 16h-39l39 9ZM36 106h-55l55 11ZM36 124h-77l77 10Z" fill="#211e32"/>
+    <use href="#touge" fill="#fff5df"/>
+    <use href="#drift" x="28" y="110" fill="#ba3029"/>
+    <use href="#drift" x="28" y="106" fill="#ff5030"/>
+    <path d="M51 106h-66l66 7ZM52 120h-76l76 8ZM56 135H13l43 6Z" fill="#ff5030"/>
+    <path d="M23 0h-56l56 6Z" fill="#fff5df"/>
+   </g>
+  </svg>
+ </h1>
+ <div class="menuActions">
+  <div class="location"><b class="flag"></b> IROHAZAKA <span>•</span> NIKKŌ, JAPAN</div>
+  <button id="start" class="cta"><svg><use href="#i-play"/></svg>Start run</button>
+  <div class="menuLinks"><button id="openMap"><svg><use href="#i-map"/></svg>Course map</button><i></i><button id="demo"><svg><use href="#i-demo"/></svg>Watch demo</button></div>
+ </div>
+ </div>
+</main>
+<section class="screen" id="map" hidden aria-label="Irohazaka course map">
+ <img id="poster" alt="Irohazaka downhill. Seven numbered corners, 847 metres and a 66 metre descent.">
+ <button id="closeMap" class="round" aria-label="Close map"><svg><use href="#i-close"/></svg></button>
+ <button class="cta" id="mapStart"><svg><use href="#i-play"/></svg>Start run</button>
+</section>
+<section class="screen" id="play" hidden aria-label="Driving">
+ <div class="hudTop">
+   <div id="total"><small>Drift score</small><strong id="score">0</strong></div>
+   <div id="turn"><svg><use href="#i-turn"/></svg><div><small id="bend">Turn 01 / 07</small><b id="distance">53 m</b></div></div>
+   <button id="pause" class="round" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+ </div>
+ <div class="progress"><b></b><div id="gates"></div></div>
+ <div id="demoBar" hidden><span>Demo</span><button id="take">Take control</button></div>
+ <div class="floating" id="readout" hidden><div id="drift"><b id="deg"></b><span id="held"></span></div><span id="pending"></span></div>
+ <div id="notice" hidden></div>
+ <div id="launch">Hold gas to start</div>
+ <div class="speed"><strong id="speed">0</strong><small>km/h</small></div>
+ <div class="driveControls">
+  <div id="arrows"><button id="left" aria-label="Steer left"><svg><use href="#i-left"/></svg></button><button id="right" aria-label="Steer right"><svg><use href="#i-left"/></svg></button></div>
+  <button id="gas" aria-label="Gas pedal"><span id="pedalFill"></span><svg><use href="#i-gas"/></svg><b>Gas</b></button>
+ </div>
+ <div class="keyHint">A / D &nbsp; Steer &nbsp; &nbsp; W / ↑ &nbsp; Gas &nbsp; &nbsp; Esc &nbsp; Pause</div>
+</section>
+<div class="screen" id="overlay" hidden>
+ <div class="modal" id="guide" hidden>
+  <button class="round close" aria-label="Close instructions" id="closeGuide"><svg><use href="#i-close"/></svg></button>
+  <h2>How to drift</h2>
+  <div class="lesson"><b>01</b><div><h3>Break loose</h3><p>Press the gas and the tail kicks out. Slide your thumb down the pedal to soften the swing, or lift to slow down.</p></div></div>
+  <div class="lesson"><b>02</b><div><h3>Link the swings</h3><p>Tap an arrow to swing the nose that way. Keep the gas down and slide your thumb across the arrows to switch sides in one drift.</p></div></div>
+  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Angle, time and linked swings build your score. Ease off to bank it. Countersteer before 75° to save the slide. A spin or rail hit costs the current combo.</p></div></div>
+  <p class="keys">Keyboard &nbsp; ← → or A D to steer &nbsp; · &nbsp; ↑ or W for gas</p>
+  <button class="cta" id="guideStart">Got it</button>
+ </div>
+ <div class="modal" id="paused" hidden><div class="eyebrow">Irohazaka &nbsp; / &nbsp; Stage 01</div><h2>Paused</h2>
+ <button class="cta" id="resume"><svg><use href="#i-play"/></svg>Resume</button>
+ <div class="rows"><button id="restart">Restart run</button><button id="pauseHelp">How to play</button><button id="pauseSound">Sound on</button><button class="home">Main menu</button></div>
+ </div>
+ <div class="modal" id="results" hidden>
+  <div class="eyebrow" id="resultType">Irohazaka &nbsp; / &nbsp; Stage 01</div><h2 id="resultHeader">Run complete</h2>
+  <div class="resultPoints"><strong id="final"></strong><span>Drift points</span></div>
+  <div class="breakdown"><div><b id="longest"></b>Best hold</div><div><b id="biggest"></b>Max angle</div><div><b id="spinCount"></b>Spinouts</div></div>
+  <div class="bestLine" id="best"></div>
+  <button class="cta" id="again"><svg><use href="#i-restart"/></svg><span>Run again</span></button>
+  <button class="home">Main menu</button>
+ </div>
+ <div id="problem" class="modal" hidden><h2>3D unavailable</h2><p>This browser couldn't start WebGL 2. Try opening the game in Safari or Chrome with hardware acceleration on.</p><button class="home">Main menu</button></div>
+</div>
+<div id="loading" class="screen" hidden><span>Loading Irohazaka</span></div>
+<script src="game.js"></script>
+</body>
+</html>
