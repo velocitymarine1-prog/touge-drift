@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#211e35">
 <title>Touge Drift — Irohazaka</title>
-<link rel="stylesheet" href="style.css?v=3.1">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-screen="menu">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,7 +28,7 @@
 <div id="art" aria-hidden="true"><div id="leaves"></div></div>
 <canvas id="game" role="img" aria-label="Three-dimensional mountain descent"></canvas>
 <main id="menu" class="screen" aria-label="Touge Drift">
- <div id="tools"><button class="round" id="tune" aria-label="Steering settings"><svg><use href="#i-tune"/></svg></button><button class="round" id="sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button><button class="round" id="help" aria-label="How to play"><svg><use href="#i-how"/></svg></button></div>
+ <div id="tools"><button class="round" id="tune" aria-label="Handling settings"><svg><use href="#i-tune"/></svg></button><button class="round" id="sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button><button class="round" id="help" aria-label="How to play"><svg><use href="#i-how"/></svg></button></div>
  <div class="menuBlock">
  <h1 aria-label="Touge Drift">
   <svg id="logo" viewBox="0 0 549 289" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -81,21 +81,33 @@
  <div class="modal" id="guide" hidden>
   <button class="round close" aria-label="Close instructions" id="closeGuide"><svg><use href="#i-close"/></svg></button>
   <h2>How to drift</h2>
-  <div class="lesson"><b>01</b><div><h3>Break loose</h3><p>Press the gas and the tail kicks out. Slide your thumb down the pedal to soften the swing, or lift to slow down.</p></div></div>
-  <div class="lesson"><b>02</b><div><h3>Link the swings</h3><p>Tap an arrow to swing the nose that way. Keep the gas down and slide your thumb across the arrows to switch sides in one drift.</p></div></div>
-  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Angle, time and linked swings build your score. Ease off to bank it. Countersteer before 75° to save the slide. A spinout costs the current combo.</p></div></div>
+  <div class="lesson"><b>01</b><div><h3>Break loose</h3><p>Floor it and the tail kicks out on one side. Steer as you launch to choose the direction. Stay on the gas without correcting and you’ll spin.</p></div></div>
+  <div class="lesson"><b>02</b><div><h3>Link the swings</h3><p>Tap the opposite arrow to catch a slide. Hold it longer to swing through to the other side. Slide down the pedal to ease off.</p></div></div>
+  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Hold an angle and link slides to score. Red warns you’re close to spinning. Lift to settle the car and bank your points.</p></div></div>
   <div class="lesson"><b>04</b><div><h3>Skim the edge</h3><p>Drift near the road edge for up to 25% extra, or beside a guardrail for up to 50%. Love taps keep the chain alive. A dent costs the whole chain.</p></div></div>
   <p class="keys">Keyboard &nbsp; ← → or A D to steer &nbsp; · &nbsp; ↑ or W for gas</p>
   <button class="cta" id="guideStart">Got it</button>
  </div>
  <div class="modal" id="settings" hidden>
-  <div class="eyebrow">Kiri &nbsp; / &nbsp; 35</div><h2>Steering</h2>
+  <div class="eyebrow">Kiri &nbsp; / &nbsp; 35</div><h2>Handling</h2>
   <div id="menuTune">
    <div id="adjust">
-    <div class="tuneLabel"><label for="sensitivity">Steering sensitivity</label><output id="percent" for="sensitivity"></output></div>
-    <input type="range" min="0" max="100" step="1" value="45" id="sensitivity" aria-describedby="rangeHint">
-    <div id="rangeHint"><span>Smooth</span><span>Quick</span></div>
-    <div class="presets"><button id="smooth">Default · 45%</button><button id="classic">Previous · 90%</button></div>
+    <div class="tuneRow">
+     <div class="tuneLabel"><label for="sensitivity">Steering sensitivity</label><output id="sensitivityValue" for="sensitivity"></output></div>
+     <input type="range" min="0" max="100" step="1" value="45" id="sensitivity" aria-describedby="sensitivityHint">
+     <div class="rangeHint" id="sensitivityHint"><span>Smooth</span><span>Quick</span></div>
+    </div>
+    <div class="tuneRow">
+     <div class="tuneLabel"><label for="breakaway">Traction breakaway</label><output id="breakawayValue" for="breakaway"></output></div>
+     <input type="range" min="0" max="100" step="1" value="55" id="breakaway" aria-describedby="breakawayHint">
+     <div class="rangeHint" id="breakawayHint"><span>More grip</span><span>Slides sooner</span></div>
+    </div>
+    <div class="tuneRow">
+     <div class="tuneLabel"><label for="spinout">Spinout sensitivity</label><output id="spinoutValue" for="spinout"></output></div>
+     <input type="range" min="0" max="100" step="1" value="50" id="spinout" aria-describedby="spinoutHint">
+     <div class="rangeHint" id="spinoutHint"><span>Forgiving</span><span>Spins sooner</span></div>
+    </div>
+    <div class="presets"><button id="resetTune">Reset all</button><button id="classic">90% steering</button></div>
    </div>
   </div>
   <button id="doneTune" class="cta">Done</button>
@@ -116,6 +128,6 @@
  <div id="problem" class="modal" hidden><h2>3D unavailable</h2><p>This browser couldn't start WebGL 2. Try opening the game in Safari or Chrome with hardware acceleration on.</p><button class="home">Main menu</button></div>
 </div>
 <div id="loading" class="screen" hidden><span>Loading Irohazaka</span></div>
-<script src="game.js?v=3.1"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
