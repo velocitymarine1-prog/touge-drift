@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#211e35">
 <title>Touge Drift — Irohazaka</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-screen="menu">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -13,6 +13,7 @@
  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9.4 9.4 0 0 1 0 13"/></symbol>
  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
  <symbol id="i-how" viewBox="0 0 24 24"><path d="M7.4 8a4.6 4.6 0 0 1 9.2-.6c0 3.7-4.5 3.7-4.5 7.1" stroke-width="2.8"/><circle cx="12" cy="19.1" r="1.6" fill="currentColor" stroke="none"/></symbol>
  <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
  <symbol id="i-demo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.3 5.9 3.7-5.9 3.7z" stroke-width="1.4" fill="currentColor"/></symbol>
@@ -27,7 +28,7 @@
 <div id="art" aria-hidden="true"><div id="leaves"></div></div>
 <canvas id="game" role="img" aria-label="Three-dimensional mountain descent"></canvas>
 <main id="menu" class="screen" aria-label="Touge Drift">
- <div id="tools"><button class="round" id="sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button><button class="round" id="help" aria-label="How to play"><svg><use href="#i-how"/></svg></button></div>
+ <div id="tools"><button class="round" id="tune" aria-label="Steering settings"><svg><use href="#i-tune"/></svg></button><button class="round" id="sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button><button class="round" id="help" aria-label="How to play"><svg><use href="#i-how"/></svg></button></div>
  <div class="menuBlock">
  <h1 aria-label="Touge Drift">
   <svg id="logo" viewBox="0 0 549 289" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,7 +55,7 @@
  </div>
 </main>
 <section class="screen" id="map" hidden aria-label="Irohazaka course map">
- <img id="poster" alt="Irohazaka downhill. Seven numbered corners, 847 metres and a 66 metre descent.">
+ <img id="poster" alt="Irohazaka downhill. Seven numbered corners, 751 metres and a 57 metre descent.">
  <button id="closeMap" class="round" aria-label="Close map"><svg><use href="#i-close"/></svg></button>
  <button class="cta" id="mapStart"><svg><use href="#i-play"/></svg>Start run</button>
 </section>
@@ -66,7 +67,7 @@
  </div>
  <div class="progress"><b></b><div id="gates"></div></div>
  <div id="demoBar" hidden><span>Demo</span><button id="take">Take control</button></div>
- <div class="floating" id="readout" hidden><div id="drift"><b id="deg"></b><span id="held"></span></div><span id="pending"></span></div>
+ <div class="floating" id="readout" hidden><span id="loveTap" hidden>Love tap</span><div id="drift"><b id="deg"></b><span id="held"></span></div><span id="pending"></span></div>
  <div id="notice" hidden></div>
  <div id="launch">Hold gas to start</div>
  <div class="speed"><strong id="speed">0</strong><small>km/h</small></div>
@@ -82,11 +83,24 @@
   <h2>How to drift</h2>
   <div class="lesson"><b>01</b><div><h3>Break loose</h3><p>Press the gas and the tail kicks out. Slide your thumb down the pedal to soften the swing, or lift to slow down.</p></div></div>
   <div class="lesson"><b>02</b><div><h3>Link the swings</h3><p>Tap an arrow to swing the nose that way. Keep the gas down and slide your thumb across the arrows to switch sides in one drift.</p></div></div>
-  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Angle, time and linked swings build your score. Ease off to bank it. Countersteer before 75° to save the slide. A spin or rail hit costs the current combo.</p></div></div>
+  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Angle, time and linked swings build your score. Ease off to bank it. Countersteer before 75° to save the slide. A light brush keeps your combo. A spin or a hit hard enough to dent the car ends it.</p></div></div>
   <p class="keys">Keyboard &nbsp; ← → or A D to steer &nbsp; · &nbsp; ↑ or W for gas</p>
   <button class="cta" id="guideStart">Got it</button>
  </div>
+ <div class="modal" id="settings" hidden>
+  <div class="eyebrow">Kiri &nbsp; / &nbsp; 35</div><h2>Steering</h2>
+  <div id="menuTune">
+   <div id="adjust">
+    <div class="tuneLabel"><label for="sensitivity">Steering sensitivity</label><output id="percent" for="sensitivity"></output></div>
+    <input type="range" min="0" max="100" step="1" value="45" id="sensitivity" aria-describedby="rangeHint">
+    <div id="rangeHint"><span>Smooth</span><span>Quick</span></div>
+    <div class="presets"><button id="smooth">Default · 45%</button><button id="classic">Previous · 90%</button></div>
+   </div>
+  </div>
+  <button id="doneTune" class="cta">Done</button>
+ </div>
  <div class="modal" id="paused" hidden><div class="eyebrow">Irohazaka &nbsp; / &nbsp; Stage 01</div><h2>Paused</h2>
+ <div id="pauseTune"></div>
  <button class="cta" id="resume"><svg><use href="#i-play"/></svg>Resume</button>
  <div class="rows"><button id="restart">Restart run</button><button id="pauseHelp">How to play</button><button id="pauseSound">Sound on</button><button class="home">Main menu</button></div>
  </div>
@@ -101,6 +115,6 @@
  <div id="problem" class="modal" hidden><h2>3D unavailable</h2><p>This browser couldn't start WebGL 2. Try opening the game in Safari or Chrome with hardware acceleration on.</p><button class="home">Main menu</button></div>
 </div>
 <div id="loading" class="screen" hidden><span>Loading Irohazaka</span></div>
-<script src="game.js"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>

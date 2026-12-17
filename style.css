@@ -108,3 +108,21 @@ small{text-transform:uppercase;font:800 .94rem/1.1 Narrow,sans-serif;letter-spac
 html:has(#overlay:not([hidden])),body:has(#overlay:not([hidden])){touch-action:pan-y}
 
 @media(min-aspect-ratio:4/5){#launch{top:44%;bottom:auto}}
+
+/* One thumb-sized control, shared by the garage and the paused run. */
+#adjust{margin:0 0 22px;text-align:left}
+.tuneLabel,#rangeHint,.presets{display:flex;align-items:center;justify-content:space-between}
+.tuneLabel{font:800 1.08rem Barlow,sans-serif}
+#percent{font:1.6rem/1 Race,sans-serif;color:var(--gold)}
+#sensitivity{cursor:pointer;display:block;appearance:none;-webkit-appearance:none;width:100%;margin:0;background:transparent;height:48px;touch-action:none;--bar:linear-gradient(to right,var(--hot) 0 var(--value),#504c62 var(--value) 100%)}
+#sensitivity::-webkit-slider-runnable-track{background:var(--bar);height:8px;border-radius:12px}
+#sensitivity::-moz-range-track{background:var(--bar);height:8px;border-radius:12px}
+#sensitivity::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;background:var(--paper);border:4px solid var(--hot);box-shadow:0 3px 8px #17142773;border-radius:50%}
+#sensitivity::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;background:var(--paper);border:4px solid var(--hot);box-shadow:0 3px 8px #17142773;border-radius:50%}
+#sensitivity:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-radius:14px}
+#rangeHint{font:700 .96rem Narrow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#c7c2d3;margin-top:-5px}
+.presets{gap:9px;margin-top:16px}
+.presets button{flex:1;min-height:44px;background:#ffffff0b;border:1px solid #ffffff20;font:800 1.035rem Narrow,sans-serif;border-radius:12px}
+.presets button[aria-pressed=true]{color:var(--gold);border-color:#ffce624d;background:#ffce6214}
+#loveTap{position:absolute;bottom:100%;width:100%;left:0;font:800 1.04rem Narrow,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.09em}
+@media(max-height:700px){#paused{padding-top:18px;padding-bottom:15px}#paused .rows{margin-top:12px}#paused .rows button{min-height:41px}#paused h2{margin-bottom:16px}#paused #adjust{margin-bottom:16px}}
