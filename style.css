@@ -106,3 +106,5 @@ small{text-transform:uppercase;font:800 .94rem/1.1 Narrow,sans-serif;letter-spac
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){#art:before{background-position:64% 50%}.menuBlock{gap:24vh}}
 @media(max-height:680px) and (orientation:portrait){#art:before{background-position:center 64%}.menuBlock{padding-bottom:2.2vh}.menuActions{gap:6px}.menuLinks button{min-height:39px}}
 html:has(#overlay:not([hidden])),body:has(#overlay:not([hidden])){touch-action:pan-y}
+
+@media(min-aspect-ratio:4/5){#launch{top:44%;bottom:auto}}
