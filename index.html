@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#211e35">
 <title>Touge Drift — Irohazaka</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=3.1">
 </head>
 <body data-screen="menu">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,7 +67,7 @@
  </div>
  <div class="progress"><b></b><div id="gates"></div></div>
  <div id="demoBar" hidden><span>Demo</span><button id="take">Take control</button></div>
- <div class="floating" id="readout" hidden><span id="loveTap" hidden>Love tap</span><div id="drift"><b id="deg"></b><span id="held"></span></div><span id="pending"></span></div>
+ <div class="floating" id="readout" hidden><span id="loveTap" hidden>Love tap</span><div id="drift"><b id="deg"></b><span id="held"></span></div><span id="pending"></span><div id="proximity" hidden></div></div>
  <div id="notice" hidden></div>
  <div id="launch">Hold gas to start</div>
  <div class="speed"><strong id="speed">0</strong><small>km/h</small></div>
@@ -83,7 +83,8 @@
   <h2>How to drift</h2>
   <div class="lesson"><b>01</b><div><h3>Break loose</h3><p>Press the gas and the tail kicks out. Slide your thumb down the pedal to soften the swing, or lift to slow down.</p></div></div>
   <div class="lesson"><b>02</b><div><h3>Link the swings</h3><p>Tap an arrow to swing the nose that way. Keep the gas down and slide your thumb across the arrows to switch sides in one drift.</p></div></div>
-  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Angle, time and linked swings build your score. Ease off to bank it. Countersteer before 75° to save the slide. A light brush keeps your combo. A spin or a hit hard enough to dent the car ends it.</p></div></div>
+  <div class="lesson"><b>03</b><div><h3>Catch the tail</h3><p>Angle, time and linked swings build your score. Ease off to bank it. Countersteer before 75° to save the slide. A spinout costs the current combo.</p></div></div>
+  <div class="lesson"><b>04</b><div><h3>Skim the edge</h3><p>Drift near the road edge for up to 25% extra, or beside a guardrail for up to 50%. Love taps keep the chain alive. A dent costs the whole chain.</p></div></div>
   <p class="keys">Keyboard &nbsp; ← → or A D to steer &nbsp; · &nbsp; ↑ or W for gas</p>
   <button class="cta" id="guideStart">Got it</button>
  </div>
@@ -106,7 +107,7 @@
  </div>
  <div class="modal" id="results" hidden>
   <div class="eyebrow" id="resultType">Irohazaka &nbsp; / &nbsp; Stage 01</div><h2 id="resultHeader">Run complete</h2>
-  <div class="resultPoints"><strong id="final"></strong><span>Drift points</span></div>
+  <div class="resultPoints"><strong id="final"></strong><span>Drift points</span><div id="bonusTotal"></div></div>
   <div class="breakdown"><div><b id="longest"></b>Best hold</div><div><b id="biggest"></b>Max angle</div><div><b id="spinCount"></b>Spinouts</div></div>
   <div class="bestLine" id="best"></div>
   <button class="cta" id="again"><svg><use href="#i-restart"/></svg><span>Run again</span></button>
@@ -115,6 +116,6 @@
  <div id="problem" class="modal" hidden><h2>3D unavailable</h2><p>This browser couldn't start WebGL 2. Try opening the game in Safari or Chrome with hardware acceleration on.</p><button class="home">Main menu</button></div>
 </div>
 <div id="loading" class="screen" hidden><span>Loading Irohazaka</span></div>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=3.1"></script>
 </body>
 </html>

@@ -126,3 +126,7 @@ html:has(#overlay:not([hidden])),body:has(#overlay:not([hidden])){touch-action:p
 .presets button[aria-pressed=true]{color:var(--gold);border-color:#ffce624d;background:#ffce6214}
 #loveTap{position:absolute;bottom:100%;width:100%;left:0;font:800 1.04rem Narrow,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.09em}
 @media(max-height:700px){#paused{padding-top:18px;padding-bottom:15px}#paused .rows{margin-top:12px}#paused .rows button{min-height:41px}#paused h2{margin-bottom:16px}#paused #adjust{margin-bottom:16px}}
+#proximity{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);border-radius:8px;padding:4px 11px;background:var(--gold);color:var(--ink);font:800 1rem Narrow,sans-serif;letter-spacing:.055em;text-transform:uppercase;text-shadow:none}
+#proximity.rail{background:var(--hot);color:var(--paper)}
+#bonusTotal{font:700 1.04rem Narrow,sans-serif;color:var(--gold);margin-top:7px}
+@media(max-height:720px){#guide{padding-block:23px}#guide .lesson{margin:13px 0}#guide p{font-size:.94rem}#guide .keys{margin:14px auto}}
