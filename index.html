@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#211e35">
 <title>Touge Drift — Irohazaka</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-screen="menu">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4.5q0-3 2.6-1.5l13.2 7.5q2.5 1.5 0 3L7.6 21Q5 22.5 5 19.5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2.2-2.2M18 6l2-2"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/><path d="M17 2v6m-3-3h6"/></symbol>
  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9.4 9.4 0 0 1 0 13"/></symbol>
  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
@@ -28,6 +30,7 @@
 <div id="art" aria-hidden="true"><div id="leaves"></div></div>
 <canvas id="game" role="img" aria-label="Three-dimensional mountain descent"></canvas>
 <main id="menu" class="screen" aria-label="Touge Drift">
+ <button class="weather" id="weather" aria-label="Night mode" aria-pressed="false"><svg><use href="#i-sun"/></svg><span>Day</span></button>
  <div id="tools"><button class="round" id="tune" aria-label="Handling settings"><svg><use href="#i-tune"/></svg></button><button class="round" id="sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button><button class="round" id="help" aria-label="How to play"><svg><use href="#i-how"/></svg></button></div>
  <div class="menuBlock">
  <h1 aria-label="Touge Drift">
@@ -49,7 +52,7 @@
  </h1>
  <div class="menuActions">
   <div class="location"><b class="flag"></b> IROHAZAKA <span>•</span> NIKKŌ, JAPAN</div>
-  <button id="start" class="cta"><svg><use href="#i-play"/></svg>Start run</button>
+  <div id="modes"><button id="start" class="cta"><svg><use href="#i-play"/></svg>Start run</button><button id="versus" class="cta">Versus</button></div>
   <div class="menuLinks"><button id="openMap"><svg><use href="#i-map"/></svg>Course map</button><i></i><button id="demo"><svg><use href="#i-demo"/></svg>Watch demo</button></div>
  </div>
  </div>
@@ -61,11 +64,15 @@
 </section>
 <section class="screen" id="play" hidden aria-label="Driving">
  <div class="hudTop">
-   <div id="total"><small>Drift score</small><strong id="score">0</strong></div>
+   <div id="total"><small id="scoreLabel">Drift score</small><strong id="score">0</strong></div>
    <div id="turn"><svg><use href="#i-turn"/></svg><div><small id="bend">Turn 01 / 07</small><b id="distance">53 m</b></div></div>
    <button id="pause" class="round" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
  </div>
  <div class="progress"><b></b><div id="gates"></div></div>
+ <div id="tandem" hidden>
+  <div id="battleBar"><b id="yourRole">You lead</b><span id="judged"></span><span id="battleGap"></span></div>
+  <div class="floating" id="gridIntro"><strong id="gridRole"></strong><span id="gridTip"></span></div>
+ </div>
  <div id="demoBar" hidden><span>Demo</span><button id="take">Take control</button></div>
  <div class="floating" id="readout" hidden><span id="loveTap" hidden>Love tap</span><div id="drift"><b id="deg"></b><span id="held"></span></div><span id="pending"></span><div id="proximity" hidden></div></div>
  <div id="notice" hidden></div>
@@ -83,6 +90,54 @@
  <div class="keyHint">A / D &nbsp; Steer &nbsp; &nbsp; W / ↑ &nbsp; Gas &nbsp; &nbsp; Esc &nbsp; Pause</div>
 </section>
 <div class="screen" id="overlay" hidden>
+ <div class="modal" id="setup" hidden>
+  <button class="round close" aria-label="Close versus" id="closeSetup"><svg><use href="#i-close"/></svg></button>
+  <div class="eyebrow">Irohazaka &nbsp; / &nbsp; Best of three</div>
+  <h2>Versus</h2>
+  <div class="opponent">
+   <svg viewBox="0 0 340 125" aria-hidden="true">
+    <circle class="disc" cx="259" cy="57" r="46"/>
+    <path fill="#202945" opacity=".36" d="M0 55l34-27 15 10 29-18 45 25 29-10 25 11 25-14 35 16 28-15 10 2 27-19 38 20v89H0z"/>
+    <path fill="#19213a" opacity=".62" d="M0 38l53 26 35-21 81 31 58-14 18 3 87-21 8-4v87H0z"/>
+    <path fill="#15192b" d="M0 94l340-19v50H0z"/>
+    <path fill="#ac8d76" d="M0 100l340-16v2L0 104m0 11 340-18v3L0 121"/>
+    <g transform="translate(339 2) scale(-1 1) rotate(2 151 74)">
+     <ellipse fill="#0b0e1d" cx="128" cy="99" rx="119" ry="9"/>
+     <path fill="#11182b" d="M22 73l9-11 53-8 44-25 62 1 44 23 15 3 4 41H19Z"/>
+     <path fill="#fff2d2" d="M22 73l7-9 55-9 43-25h63l46 24 14 2v17Z"/>
+     <path fill="#162c43" d="M92 56l37-22h59l39 21Z"/>
+     <path fill="#65a3a5" d="M101 53l30-17h27l-27 17zm67 0 2-17h16l28 17Z"/>
+     <path fill="#fff2d2" d="M159 33h5l-2 24h-6z"/>
+     <path fill="#135062" d="M20 76h232v17H19zm65-22-10 1-14 7 11-1z"/>
+     <path fill="#ff9a32" d="M23 71h226v3H23zm142-2 7-11h7l-7 11zm12 0 7-11h6l-7 11Z"/>
+     <path fill="#142739" d="M189 69l7-11h7l-7 11zm41-19h25v4h-25zM40 64l-7-8H24v11z"/>
+     <path fill="#fcffd3" d="M24 56h4v10h-4Z"/>
+     <path fill="#f45630" d="M237 58h14v8h-14Z"/>
+     <g id="wheel83"><circle cx="61" cy="88" r="19" fill="#111320"/><circle cx="61" cy="88" r="13" fill="#edbd72"/><circle cx="61" cy="88" r="10.5" fill="#273047"/><path stroke="#ffdea3" stroke-width="2.3" d="M50 88h22M61 77v22m-8-19 16 16m-16 0 16-16"/></g><use href="#wheel83" x="141"/>
+    </g>
+   </svg>
+   <div class="rivalName"><small>AI rival</small><b>Sora 83</b></div>
+  </div>
+  <div class="setupRow"><h3>Difficulty</h3><button class="weather" id="vsWeather" aria-label="Night mode in versus" aria-pressed="false"><svg><use href="#i-sun"/></svg><span>Day</span></button></div>
+  <div id="levels" role="group" aria-label="AI difficulty"><button data-level="easy">Easy</button><button data-level="medium">Medium</button><button data-level="hard">Hard</button></div>
+  <p id="levelHint"></p>
+  <div class="briefing">
+   <div><b>Lead</b><p>Drift through <em>teal zones</em>, clip <i>yellow markers</i> and keep your angle and pace steady.</p></div>
+   <div><b>Chase</b><p>Stay close. Match the lead’s line, angle and transitions without passing.</p></div>
+  </div>
+  <p class="format">Start in a random role. Swap each round. Win twice.</p>
+  <button class="cta" id="battleStart"><svg><use href="#i-play"/></svg>Start battle</button>
+  <button class="subLink" id="battleDemo">Watch battle</button>
+ </div>
+ <div id="verdict" class="modal" hidden>
+  <div class="eyebrow" id="resultRound"></div><h2 id="winText"></h2>
+  <div class="tally"><div><b>You</b><small id="resultRole"></small></div><strong id="tally"></strong><div><b>Sora 83</b><small id="aiRole"></small></div></div>
+  <div id="votes"></div>
+  <div id="report"></div>
+  <p id="reason"></p>
+  <button class="cta" id="nextRound"></button>
+  <button class="home">Main menu</button>
+ </div>
  <div class="modal" id="guide" hidden>
   <button class="round close" aria-label="Close instructions" id="closeGuide"><svg><use href="#i-close"/></svg></button>
   <h2>How to drift</h2>
@@ -91,6 +146,7 @@
   <div class="lesson"><b>03</b><div><h3>Land a 360°</h3><p>Start slow. Hold gas and one arrow. Release the arrow near 300° and stay on the gas. A clean exit keeps your combo.</p></div></div>
   <div class="lesson"><b>04</b><div><h3>Skim the edge</h3><p>Earn up to 25% extra near the edge or 50% by a rail. Love taps keep your combo. A dent breaks it.</p></div></div>
   <div class="lesson"><b>05</b><div><h3>Spinouts</h3><p>Red warns you’re losing control. If you spin out, you’ll reset one second after impact or coming to a stop.</p></div></div>
+  <div class="lesson" id="versusHelp" hidden><b>06</b><div><h3>Tandem battles</h3><p>Lead through the teal zones and yellow clips. Chase close and match the lead’s drift. Spinouts, passing, severe collisions and a full second straight in a judged bend can cost the round.</p></div></div>
   <p class="keys">Keyboard &nbsp; ← → or A D to steer &nbsp; · &nbsp; ↑ or W for gas</p>
   <button class="cta" id="guideStart">Got it</button>
  </div>
@@ -134,6 +190,6 @@
  <div id="problem" class="modal" hidden><h2>3D unavailable</h2><p>This browser couldn't start WebGL 2. Try opening the game in Safari or Chrome with hardware acceleration on.</p><button class="home">Main menu</button></div>
 </div>
 <div id="loading" class="screen" hidden><span>Loading Irohazaka</span></div>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>

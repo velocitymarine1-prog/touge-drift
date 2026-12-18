@@ -169,3 +169,113 @@ html:has(#overlay:not([hidden])),body:has(#overlay:not([hidden])){touch-action:p
 #guide .keys{margin:clamp(12px,2vh,22px) 0}
 #guide p{font-size:clamp(.92rem,1.88vh,1rem);line-height:1.3}
 @media(max-width:365px){.breakdown{font-size:.84rem;letter-spacing:.01em}.breakdown b{font-size:1.3rem}}
+
+/* Time of day and mode selection */
+.weather{height:44px;border-radius:25px;padding:0 16px;gap:8px;background:#211e33de;border:1px solid #fff5e82c;color:var(--gold);font:800 1.06rem Narrow,sans-serif;text-transform:uppercase;letter-spacing:.055em;box-shadow:0 3px 0 #15132430}
+.weather svg{width:21px;height:21px}
+.weather[aria-pressed=true]{color:#a5f5ff;background:#1d2346}
+#weather{position:absolute;left:var(--pad);top:var(--top);z-index:3}
+body.night #art:before{filter:saturate(.68) brightness(.68) hue-rotate(-19deg)}
+body.night #art:after{background:linear-gradient(#12163569,transparent 54%,#101228b3),linear-gradient(160deg,#20336fe5 0%,#213b8696 39%,#6a6cc127 72%,#1122468c);mix-blend-mode:multiply}
+body.night #leaves svg{filter:hue-rotate(-18deg) brightness(.85)}
+#modes{width:100%;display:flex;gap:11px}
+#modes .cta{padding:1px .42em 0;font-size:clamp(1.14rem,min(5.75vw,3.5vh),1.76rem);gap:.35em}
+#start{width:55%}#versus{width:45%;color:#211e33;text-shadow:none}
+#versus:before{background:#ffcd62;box-shadow:0 5px 0 #bc7232,0 10px 24px #1b132938,inset 0 2px 0 #ffeaad}
+@media(orientation:landscape){#modes .cta{font-size:clamp(1rem,2.08vw,1.76rem)}}
+@media(max-width:365px){.weather{height:42px;font-size:.95rem;padding:0 12px}#modes{gap:8px}}
+#setup,#verdict{padding:clamp(20px,3.1vh,32px) clamp(20px,5.9vw,30px) 14px}
+#setup h2,#verdict h2{margin:6px 0 17px;font-size:clamp(2rem,5.2vh,2.76rem)}
+#setup .eyebrow,#verdict .eyebrow{font-size:.93rem;color:var(--gold)}
+#setup .close{top:13px;right:13px}
+.opponent{border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fa8952,#f9583c 80%)}
+.opponent svg{display:block;width:100%;height:auto}
+.opponent .disc{fill:#ffcf71}
+.night .opponent{background:linear-gradient(145deg,#697add,#344080 80%)}
+.night .opponent .disc{fill:#b5e4ef}
+.rivalName{position:absolute;text-transform:uppercase;top:12%;left:5%;text-align:left;transform:rotate(-4deg);text-shadow:1px 2px 1px #201b3277}
+.rivalName b{font:clamp(1.1rem,5.3vw,1.35rem)/.98 Race,sans-serif;display:block}
+.rivalName small{font-size:.82rem}
+.setupRow{display:flex;align-items:center;justify-content:space-between;margin:13px 0 10px}
+.setupRow h3,.briefing b,#levels button,#report,.tally,.subLink,#votes{margin:0;font:800 1.03rem/1.1 Narrow,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.setupRow .weather{height:37px;padding:0 12px;font-size:.94rem;box-shadow:none}
+.setupRow .weather svg{width:18px;height:18px}
+#levels{display:flex;gap:5px;border-radius:13px;background:#141326;padding:5px}
+#levels button{flex:1;height:40px;border-radius:9px;color:#dfdceb}
+#levels [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#setup p,#verdict p{font-size:.925rem;line-height:1.28}
+#setup #levelHint{text-align:left;color:var(--gold);margin:9px 0 13px}
+.briefing{border-top:1px solid #ffffff24;padding-top:13px;display:grid;gap:10px}
+.briefing>div{display:grid;grid-template-columns:54px 1fr;text-align:left}
+.briefing em,.briefing i{color:#6befd2;font-style:normal}.briefing i{color:var(--gold)}
+#setup .format{color:#c7bfd5;font-size:.855rem;margin:13px 0 16px}
+#setup .subLink,#verdict .home{width:100%;min-height:41px;margin:10px auto 0}
+#battleBar{position:absolute;display:flex;top:calc(var(--top) + 89px);left:var(--pad);right:var(--pad);max-width:465px;margin:auto;gap:5px;justify-content:space-between;align-items:center;background:#19192fdb;border-radius:12px;padding:7px 12px;font:800 clamp(.9rem,3.9vw,1.07rem) Narrow,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+#battleBar b{color:#72f2d4}#battleGap{color:var(--gold)}
+#gridIntro{top:33%;text-transform:uppercase}
+#gridIntro strong{display:block;font:clamp(2rem,4.6vh,2.7rem)/1 Race,sans-serif;text-shadow:1px 2px 3px #19162eae}
+#gridIntro span{display:inline-block;font:800 1.02rem/1.2 Narrow,sans-serif;color:var(--gold);padding:6px 12px;letter-spacing:.04em;background:#19192fde;border-radius:8px;margin-top:9px}
+.vs #demoBar{top:calc(var(--top) + 138px)}
+.vs #total strong{font-size:clamp(1.8rem,4.7vh,3rem)}
+.vs #scoreLabel{font-size:.82rem}
+.vs #readout,.vs #notice,.vs #spinStatus{top:max(29%,calc(var(--top) + 170px))}
+.vs.demoMode #readout,.vs.demoMode #notice,.vs.demoMode #spinStatus{top:max(32%,calc(var(--top) + 220px))}
+.vs #launch{bottom:auto;top:40.8%}
+#verdict .tally{display:flex;align-items:center;justify-content:space-between;background:#18162a;padding:13px;border-radius:15px;gap:4px}
+.tally b,.tally small{display:block}.tally div{width:28%}.tally b{font-size:1.19rem}.tally small{font-size:.87rem;color:#aba5c0;margin-top:3px}
+.tally strong{font:2.35rem/1 Race,sans-serif;white-space:nowrap}
+.tally div:first-child b,.mine{color:#75eccf}.tally div:last-child b,.theirs{color:#ffb453}
+#votes{margin:17px auto;display:flex;gap:7px;justify-content:center;font-size:.94rem}
+#votes span{flex:1;padding:8px 0;border-radius:9px;background:#ffffff0d}
+#votes b{font-size:.76rem;display:block;color:#c8c2d3;margin-bottom:4px}
+#report>div{display:grid;grid-template-columns:1fr 36px 36px 1fr;padding:11px 0;border-top:1px solid #ffffff1c;align-items:center;gap:8px}
+#report span:first-child{text-align:left}#report span:last-child{text-align:right}
+#report strong{font-size:1.2rem}
+#verdict #reason{margin:13px auto 22px}
+@media(max-height:730px){
+ #setup h2{margin-bottom:10px;font-size:2rem}
+ .opponent{max-height:112px;display:flex;align-items:center}
+ #setup p,#verdict p{font-size:.86rem}
+ .briefing{gap:7px;padding-top:9px}
+ #setup .format,#setup #levelHint{margin:7px 0 10px}
+ #setup .cta,#verdict .cta{height:48px;font-size:1.34rem}
+ .setupRow{margin:7px 0}
+ .vs #gridIntro{top:32%}.vs #launch{top:41%}
+}
+@media(max-height:530px){.vs #launch{top:57%}.vs #gridIntro{top:42%}.vs.demoMode #readout{display:none}.vs #demoBar{left:var(--pad);transform:none}}
+
+@media(max-height:630px) and (orientation:portrait){
+ #gridIntro strong{font-size:1.6rem}
+ #gridIntro span{margin-top:5px;font-size:.9rem;padding:4px 8px}
+ .vs #launch{font-size:.9rem;padding:7px 12px;top:40.7%}
+ .vs #demoBar{top:calc(var(--top) + 127px)}
+ .vs.demoMode #readout,.vs.demoMode #notice,.vs.demoMode #spinStatus{top:calc(var(--top) + 201px)}
+ .vs #pending{font-size:.93rem}
+}
+@media(max-width:365px){
+ #setup .eyebrow{font-size:.81rem;letter-spacing:.06em;padding-right:17px}
+ #setup .close{width:32px;height:32px;right:10px;top:11px}
+ #setup .rivalName{left:4%;top:8%}
+ #setup .rivalName b{font-size:1.05rem}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #setup{padding:16px 16px 6px}
+ #setup .eyebrow{display:none}
+ #setup h2{font-size:1.7rem;margin:0 0 9px}
+ #setup p,#setup .format{font-size:.815rem;line-height:1.22}
+ #setup .format{margin:9px auto 12px}
+ #setup .opponent{height:77px}
+ #setup .setupRow{margin:5px 0}
+ #setup .briefing>div{grid-template-columns:48px 1fr}
+ #setup .weather{height:32px}
+ #setup .briefing b{font-size:.91rem}
+ #levels button{height:34px}
+ #setup .subLink{min-height:35px;margin-top:6px}
+ #setup .cta{height:44px}
+ #verdict{padding:16px 15px 7px}
+ #verdict h2{margin:6px auto 11px}
+ #verdict #reason{margin:8px auto 13px}
+ #votes{margin:9px auto}
+ #report>div{padding:8px 0}
+}
+#judged.warning{color:#ff8462}
